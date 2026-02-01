@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../stylesheets/Home.css">
+  <link rel="stylesheet" href="../stylesheets/Navbar.css">
+  <link rel="stylesheet" href="../stylesheets/InfoAndService.css">
+    <script src="/javascripts/sweetalert2.all.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
+          integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"
+          integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V"
+          crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+</head>
+</head>
+
+<body>
+
+  <div id="navbar"></div>
+  <div class="title">
+      <h1 id="pageTitle" class="display-2 text-center">מידע ושירות</h1>
+      <div class="d-flex justify-content-center mt-3">
+        <button type="button" class="btn btn-info text-white" data-bs-toggle="modal" data-bs-target="#aboutModal">
+            מידע עלינו
+        </button>
+      </div>
+  </div>
+  
+  <div  class="d-flex justify-content-center gap-5">
+        <div class="card w-20">
+          <div class="card-body">
+            <div class="row text-center p-2 m-4">
+              <h3 class="text-muted mb-2" id="rating-label">:דירוג שירות הבנק</h3>
+              <div id="star-rating" class="d-flex justify-content-center gap-1">
+                <span class="star" data-value="1">&#9734;</span>
+                <span class="star" data-value="2">&#9734;</span>
+                <span class="star" data-value="3">&#9734;</span>
+                <span class="star" data-value="4">&#9734;</span>
+                <span class="star" data-value="5">&#9734;</span>
+              </div>
+            </div>
+
+            <hr>
+            
+            <div class="row text-center p-2 m-4">
+              <h3 class="text-muted mb-2" id="rating-label">:המרת מטבעוות</h3>
+            </div>
+
+            <div class="d-flex justify-content-center gap-5 mt-4 flex-wrap " dir="rtl">
+              <div>
+                <fieldset>
+                  <div class="mb-3">
+                    <label for="saving-transfer-input" class="form-label">
+                      <strong>סכום להמרה (ILS):</strong>
+                    </label>
+                    <input type="text" id="saving-transfer-input" class="form-control" placeholder="">
+                  </div>
+                </fieldset>
+
+                <div class="d-flex justify-content-center">
+                  <button type="submit" id="submit-transfer" class="btn btn-success">המר</button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-bordered text-center w-auto" id="conversion-results">
+                  <thead class="table-light">
+                    <tr>
+                      <th>מטבע</th>
+                      <th>שער</th>
+                      <th>סכום מומר</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>USD ($)</td>
+                      <td id="usd-rate"></td>
+                      <td id="usd-result">-</td>
+                    </tr>
+                    <tr>
+                      <td>EUR (€)</td>
+                      <td id="eur-rate"></td>
+                      <td id="eur-result">-</td>
+                    </tr>
+                    <tr>
+                      <td>GBP (£)</td>
+                      <td id="gbp-rate"></td>
+                      <td id="gbp-result">-</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+              <img src="../assets/savingImg.png" class="saving-img" />
+            </div>
+
+          </div>
+        </div>
+        
+        <div class="d-flex flex-column align-items-center">
+          <img src="../assets/bankpig.png" class="profile-img"/>
+          <h1 id="profile-name-title">צור קשר</h1>
+          <form class="w-50">
+            <fieldset id="info-fieldset">
+              <legend class="justify-self-center"><u>פרטי פנייה</u></legend>
+              <div class="mb-3">
+                <label for="account-num-lable" class="form-label">מספר חשבון:</label>
+                <input type="text" id="account-num-input" class="form-control" value="" disabled>
+              </div>
+              <div class="mb-3">
+                <label for="first-name-lable" class="form-label">שם פרטי:</label>
+                <input type="text" id="first-name-input" class="form-control" value="" disabled>
+              </div>
+              <div class="mb-3">
+                <label for="last-name-lable" class="form-label">שם משפחה:</label>
+                <input type="text" id="last-name-input" class="form-control" value="" disabled>
+              </div>
+              <div class="mb-3">
+                <label for="details-lable" class="form-label">פירוט:</label>
+                <input type="text" id="details-input" class="form-control" value="">
+              </div>              
+            </fieldset>
+
+            <div class="d-flex justify-content-center">
+              <button type="button" id="toggle-button" class="btn btn-primary">
+                <i class="bi bi-save"></i> שמור
+              </button>
+            </div>
+          </form>
+        </div>
+  </div>
+
+  <div class="modal fade" id="aboutModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable"> <div class="modal-content">
+        <div class="modal-header text-black d-flex justify-content-between flex-row-reverse">
+          <h5 class="modal-title ms-2 flex-grow-1 text-end" id="aboutModalLabel">אודות Padens Bank - מורשת של מצוינות</h5>
+          <button type="button" class="btn-close btn-close-black" aria-label="Close"></button>
+        </div>
+        
+        <div class="modal-body" style="text-align: right; direction: rtl;">
+          <h4 class="mb-3">החזון שלנו</h4>
+          <p>
+            בנק Padens הוקם בלב מיסיסיפי בשנת 1974 מתוך חזון להעניק שירותים פיננסיים מתקדמים לאוכלוסייה האזרחית והצבאית כאחד. 
+            אנו מאמינים כי בנקאות היא לא רק מספרים, אלא אנשים. המחויבות שלנו לקהילה, ליושרה וליציבות פיננסית היא נר לרגלינו כבר למעלה מחמישה עשורים.
+          </p>
+          <hr>
+          <h5 class="mb-2">למה לבחור בנו?</h5>
+          <ul>
+            <li><strong>ביטחון ויציבות:</strong> הבנק מדורג ב-AAA ומפוקח על ידי הרשויות הפדרליות המחמירות ביותר.</li>
+            <li><strong>טכנולוגיה פורצת דרך:</strong> המערכות שלנו, כמו אתר זה, נבנו בסטנדרטים הגבוהים ביותר של אבטחת מידע (Cyber Security First).</li>
+            <li><strong>שירות ללא פשרות:</strong> אנחנו זמינים עבורכם 24/7, בכל ערוץ אפשרי.</li>
+          </ul>
+          <hr>
+          <p class="text-muted small">
+            * בכפוף לתנאי השימוש. כל הזכויות שמורות ל-Padens Group Inc. 
+            השימוש באתר מהווה הסכמה למדיניות הפרטיות שלנו. ט.ל.ח.
+            אין להעתיק או לשכפל תוכן זה ללא אישור בכתב.
+          </p>
+          <br><br><br>
+          <p class="text-center"><strong>תודה שבחרתם Padens Bank.</strong></p>
+        </div>
+        
+        <div class="modal-footer justify-content-end">
+          <button type="button" class="btn btn-secondary">סגור</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../javascripts/InfoAndService.js">
+  </script>
+  <script type="text/javascript" href="../lib/bootstrap-5.0.2-dist/js/bootstrap.js">
+  </script>
+</body>
+
+</html>

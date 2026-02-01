@@ -1,0 +1,81 @@
+.home {
+    height: 100vh;
+    width: 100vw;
+}
+
+h1 {
+    font-size: 4em;
+    color: #2f4870;
+}
+
+#form {
+    direction: rtl;
+    width: 30vw;
+}
+
+
+#blue-circle {
+    height: 120vh;
+    width: 50vw;
+    background-color: rgb(161, 233, 255);
+    position: absolute;
+    top: -10vh;
+    left: -20vw;
+    border-radius: 80vw;
+    z-index: -1;
+}
+
+form {
+    direction: rtl;
+}
+
+.transition {
+    width: 25vw;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+
+.up {
+    background-image: linear-gradient(to right, rgba(255, 0, 0, 0), rgb(158, 221, 174));
+}
+
+.down {
+    background-image: linear-gradient(to right, rgba(255, 0, 0, 0), rgb(248, 131, 176));
+}
+
+#account-currency {
+    font-size: 7em;
+    color: #2f4870;
+    line-height: 0.7;
+}
+
+#currency-explaining {
+    font-size: 1.5em;
+}
+
+#navabr {
+    z-index: 1;
+}
+
+#transitions-explaining {
+    font-size: 1.7vw;
+}
+
+.picture {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translatey(0px);
+    }
+
+    50% {
+        transform: translatey(-20px);
+    }
+
+    100% {
+        transform: translatey(0px);
+    }
+}

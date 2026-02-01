@@ -1,0 +1,20 @@
+.nav-link {
+  color: #2f4870;
+}
+
+.nav-link.active {
+  font-weight: bold;
+}
+
+.navbar-nav li a::after {
+  margin-left: 1ch;
+  content: "";
+  border-right-width: 0;
+  border-left-width: 1px;
+  background-color: #2f4870;
+  border-style: solid;
+}
+
+.navbar-nav li:last-child a::after {
+  border-left-width: 0;
+}

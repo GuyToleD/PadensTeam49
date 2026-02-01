@@ -1,0 +1,32 @@
+.profile-img {
+    width: 20%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #ffffff;
+}
+
+.saving-img {
+    width: 55%;
+}
+
+#saving-currency {
+    font-size: 7em;
+    color: #2f4870;
+    font-weight: bold;
+    line-height: 0.7;
+}
+
+.star {
+    font-size: 2rem;
+    cursor: pointer;
+    color: gold;
+    transition: transform 0.2s;
+  }
+
+.star:hover {
+    transform: scale(1.2);
+}
+
+.star.selected {
+    color: blue;
+}
