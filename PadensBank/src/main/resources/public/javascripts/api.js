@@ -68,4 +68,4 @@ const getBranches = async () => {
   return (branches = await getData(`${serverURL}/branches`));
 };
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates };
+export { serverURL, login, addRating, addInquiry, getExchangeRates, getBranches };
