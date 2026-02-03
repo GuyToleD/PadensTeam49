@@ -1,3 +1,8 @@
 .color-navy {
   color: #2f4870;
 }
+
+.branches-list {
+  width: 60%;
+  margin: auto;
+}

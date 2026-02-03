@@ -36,40 +36,47 @@
 
     <!--TODO: implement branches view-->
     <header>
-      <h1 class="text-center color-navy fw-bold display-4 my-4">
+      <h1 class="text-center color-navy fw-bold display-1 mt-4 mb-5">
         הסניפים שלנו
       </h1>
     </header>
 
-    <form class="d-flex justify-content-center">
-      <fieldset class="form-check form-check-reverse form-check-inline">
-        <input
-          class="form-check-input border-0 bg-secondary bg-opacity-25"
-          type="checkbox"
-          id="filterOpen"
-          value=""
-        />
-        <label class="form-check-label" for="filterOpen">פתוח</label>
-      </fieldset>
-      <fieldset class="form-check form-check-reverse form-check-inline">
-        <input
-          class="form-check-input"
-          type="checkbox"
-          id="filterATM"
-          value=""
-        />
-        <label class="form-check-label" for="filterATM">כספומט</label>
-      </fieldset>
-      <fieldset class="form-check form-check-reverse form-check-inline">
-        <input
-          class="form-check-input"
-          type="checkbox"
-          id="filterAccessibility"
-          value=""
-        />
-        <label class="form-check-label" for="filterAccessibility">נגישות</label>
-      </fieldset>
-    </form>
+    <section class="mb-5">
+      <form class="d-flex justify-content-center">
+        <fieldset class="form-check form-check-reverse form-check-inline">
+          <input
+            class="form-check-input border-0 bg-secondary bg-opacity-50"
+            type="checkbox"
+            id="filterOpen"
+            value=""
+          />
+          <label class="form-check-label" for="filterOpen">פתוח</label>
+        </fieldset>
+        <fieldset class="form-check form-check-reverse form-check-inline">
+          <input
+            class="form-check-input border-0 bg-secondary bg-opacity-50"
+            type="checkbox"
+            id="filterATM"
+            value=""
+          />
+          <label class="form-check-label" for="filterATM">כספומט</label>
+        </fieldset>
+        <fieldset class="form-check form-check-reverse form-check-inline">
+          <input
+            class="form-check-input border-0 bg-secondary bg-opacity-50"
+            type="checkbox"
+            id="filterAccessibility"
+            value=""
+          />
+          <label class="form-check-label" for="filterAccessibility"
+            >נגישות</label
+          >
+        </fieldset>
+      </form>
+    </section>
+
+    <main class="branches-list" id="listContainer"></main>
+
     <script type="module" src="../javascripts/Branches.js"></script>
   </body>
 </html>
