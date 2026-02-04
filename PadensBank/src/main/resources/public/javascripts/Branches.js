@@ -69,6 +69,7 @@ const createCurrentDetailsSection = ({
     "py-1",
     "rounded-pill",
     "mx-3",
+    "fs-5",
   );
 
   const branchState = isBranchClose(openTime, closeTime);
