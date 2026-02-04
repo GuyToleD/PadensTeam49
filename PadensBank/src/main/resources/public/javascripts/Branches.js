@@ -1,8 +1,6 @@
 import { createNavbar } from "./navbar.js";
 import { getBranches } from "./api.js";
 
-let branchesItems;
-
 const getIcon = (iconClass) => {
   const icon = document.createElement("i");
   icon.classList.add("bi", iconClass, "mx-3", "fs-3");
