@@ -29,3 +29,15 @@
 .hide-item {
   display: none;
 }
+
+.no-accessibility {
+  display: none;
+}
+
+.no-atm {
+  display: none;
+}
+
+.is-closed {
+  display: none;
+}
