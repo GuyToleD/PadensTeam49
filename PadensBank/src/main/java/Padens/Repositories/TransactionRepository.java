@@ -45,10 +45,10 @@ public class TransactionRepository {
         final String OUTCOMES_QUERY = "SELECT SUM(amount) as amount, EXTRACT(MONTH FROM date) as month\n" +
                 "FROM padens.transaction\n" +
                 "WHERE ? = from_account_num\n" +
-                "AND (EXTRACT(YEAR FROM date) = EXTRACT(YEAR FROM CURRENT_DATE) - 1\n" +
+                "AND ((EXTRACT(YEAR FROM date) = EXTRACT(YEAR FROM CURRENT_DATE) - 1\n" +
                 "AND EXTRACT(MONTH FROM date) > EXTRACT(MONTH FROM CURRENT_DATE))\n" +
                 "OR (EXTRACT(YEAR FROM date) = EXTRACT(YEAR FROM CURRENT_DATE)\n" +
-                "AND EXTRACT(MONTH FROM date) <= EXTRACT(MONTH FROM CURRENT_DATE))\n" +
+                "AND EXTRACT(MONTH FROM date) <= EXTRACT(MONTH FROM CURRENT_DATE)))\n" +
                 "GROUP BY EXTRACT(YEAR FROM date), EXTRACT(MONTH FROM date)\n" +
                 "ORDER BY EXTRACT(YEAR FROM date), EXTRACT(MONTH FROM date);";
 
@@ -74,10 +74,10 @@ public class TransactionRepository {
         final String OUTCOMES_QUERY = "SELECT SUM(amount) as amount, EXTRACT(MONTH FROM date) as month\n" +
                 "FROM padens.transaction\n" +
                 "WHERE ? = to_account_num\n" +
-                "AND (EXTRACT(YEAR FROM date) = EXTRACT(YEAR FROM CURRENT_DATE) - 1\n" +
+                "AND ((EXTRACT(YEAR FROM date) = EXTRACT(YEAR FROM CURRENT_DATE) - 1\n" +
                 "AND EXTRACT(MONTH FROM date) > EXTRACT(MONTH FROM CURRENT_DATE))\n" +
                 "OR (EXTRACT(YEAR FROM date) = EXTRACT(YEAR FROM CURRENT_DATE)\n" +
-                "AND EXTRACT(MONTH FROM date) <= EXTRACT(MONTH FROM CURRENT_DATE))\n" +
+                "AND EXTRACT(MONTH FROM date) <= EXTRACT(MONTH FROM CURRENT_DATE)))\n" +
                 "GROUP BY EXTRACT(YEAR FROM date), EXTRACT(MONTH FROM date)\n" +
                 "ORDER BY EXTRACT(YEAR FROM date), EXTRACT(MONTH FROM date);";
 

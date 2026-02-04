@@ -24,9 +24,7 @@ const changeActiveButton = (event) => {
 
 const displayGraph = async (user) => {
     // Replace with automatic values
-    const months = ["January", "February", "Merch", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
-
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     
     try {
         const yValuesOutcome = await getMonthlyOutcomeById(user.accountNum);
