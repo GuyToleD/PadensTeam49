@@ -11,7 +11,10 @@ const getIcon = (iconClass, tooltipText) => {
 
 const getAccessibilityIcon = (tooltipText) => {
   const svgElement = document.createElement("object");
-  svgElement.setAttribute("data", "../assets/wheelchair.svg");
+  svgElement.setAttribute(
+    "data",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0c/Wheelchair_symbol.svg",
+  );
   svgElement.setAttribute("type", "image/svg+xml");
   svgElement.setAttribute("width", "25");
   svgElement.setAttribute("height", "25");
