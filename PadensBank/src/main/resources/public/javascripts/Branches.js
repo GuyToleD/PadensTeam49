@@ -17,7 +17,7 @@ const getAccessibilityIcon = () => {
   return svgElement;
 };
 
-const isBranchClose = (opensTime, closesTime) => {
+const isBranchOpen = (opensTime, closesTime) => {
   const currentTime = new Date();
   const currentTimeStamp =
     currentTime.getHours() + ":" + currentTime.getMinutes();
@@ -50,7 +50,7 @@ const createIdentificationDetailsSection = ({ name, address }) => {
   return entireElement;
 };
 
-const createCurrentDetailsSection = ({
+const createCurrentDetailsSection = (cardElement, {
   hasAtm,
   hasAccessibility,
   openTime,
@@ -72,7 +72,7 @@ const createCurrentDetailsSection = ({
     "fs-5",
   );
 
-  const branchState = isBranchClose(openTime, closeTime);
+  const branchState = isBranchOpen(openTime, closeTime);
   stateElement.classList.toggle("bg-success", branchState);
   stateElement.classList.toggle("bg-danger", !branchState);
 
@@ -83,12 +83,20 @@ const createCurrentDetailsSection = ({
   stateElement.appendChild(stateNode);
   container.appendChild(stateElement);
 
+  if (!branchState) {
+    cardElement.classList.add("closed-branch");
+  }
+
   if (hasAccessibility) {
     container.appendChild(getAccessibilityIcon());
+  } else {
+    cardElement.classList.add("no-accessibility-branch");
   }
 
   if (hasAtm) {
     container.appendChild(getIcon("bi-cash-coin"));
+  } else {
+    cardElement.classList.add("no-atm-branch");
   }
 
   entireElement.appendChild(container);
@@ -96,11 +104,11 @@ const createCurrentDetailsSection = ({
 };
 
 const generateBranchCard = (branch) => {
-  const identificationSection = createIdentificationDetailsSection(branch);
-  const detailsSection = createCurrentDetailsSection(branch);
-
   const cardElement = document.createElement("article");
   cardElement.classList.add("branch-card");
+
+  const identificationSection = createIdentificationDetailsSection(branch);
+  const detailsSection = createCurrentDetailsSection(cardElement, branch);
 
   cardElement.appendChild(detailsSection);
   cardElement.appendChild(identificationSection);
@@ -118,8 +126,27 @@ const loadBranchesDetails = async () => {
   });
 };
 
+const filterByOption = async (event) => {
+  if (event.target.id === "filterOpen") {
+    const relevantBranches = Array.from(document.getElementsByClassName("closed-branch"));
+    relevantBranches.forEach(branch => branch.classList.toggle("is-closed"));
+  } else if (event.target.id === "filterATM") {
+    const relevantBranches = Array.from(document.getElementsByClassName("no-atm-branch"));
+    relevantBranches.forEach(branch => branch.classList.toggle("no-atm"));
+  } else {
+    const relevantBranches = Array.from(document.getElementsByClassName("no-accessibility-branch"));
+    relevantBranches.forEach(branch => branch.classList.toggle("no-accessibility"));
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("navbar").appendChild(createNavbar());
   const user = JSON.parse(window.localStorage.getItem("user"));
   loadBranchesDetails();
+
+  const elements = document.getElementsByClassName("form-check-input");
+
+  const checkboxes = Array.from(elements);
+
+  checkboxes.forEach(checkbox => checkbox.addEventListener("click", filterByOption))
 });

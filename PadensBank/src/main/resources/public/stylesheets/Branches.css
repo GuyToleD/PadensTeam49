@@ -26,6 +26,6 @@
   display: inline;
 }
 
-.hide-item {
+.no-accessibility, .no-atm, .is-closed {
   display: none;
 }
