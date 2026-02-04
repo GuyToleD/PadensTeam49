@@ -11,7 +11,7 @@ import java.util.Date;
 
 public class Transaction {
     @JsonProperty
-    private int amount;
+    private BigDecimal amount;
     @JsonProperty
     private LocalDate date;
     @JsonProperty
@@ -23,7 +23,7 @@ public class Transaction {
 
     public Transaction() {}
 
-    public Transaction(int amount, LocalDate date, String description, int fromAccount, int toAccount) {
+    public Transaction(BigDecimal amount, LocalDate date, String description, int fromAccount, int toAccount) {
         this.amount = amount;
         this.date = date;
         this.description = description;
@@ -31,7 +31,7 @@ public class Transaction {
         this.toAccount = toAccount;
     }
 
-    public int amount() {
+    public BigDecimal amount() {
         return amount;
     }
 
@@ -53,7 +53,7 @@ public class Transaction {
 
     public static Transaction createTransactionFromResultSet(ResultSet rs) throws SQLException {
         return new Transaction(
-                rs.getInt("amount"),
+                rs.getBigDecimal("amount"),
                 rs.getDate("date").toLocalDate(),
                 rs.getString("description"),
                 rs.getInt("from_account_num"),
