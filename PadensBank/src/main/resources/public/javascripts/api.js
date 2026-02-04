@@ -62,4 +62,32 @@ const getExchangeRates = async () => {
   }
 };
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates };
+const getMonthlyIncomeById = async (accountId) => {
+  try {
+    const res = await fetch(`${serverURL}/transactions/${accountId}/income`);
+
+      if (!res.ok) {
+      throw new Error(`${res.status} ${res.statusText}`);
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error("Failed to fetch outcome:", error);
+  }
+}
+
+const getMonthlyOutcomeById = async (accountId) => {
+  try {
+    const res = await fetch(`${serverURL}/transactions/${accountId}/outcome`);
+
+      if (!res.ok) {
+      throw new Error(`${res.status} ${res.statusText}`);
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error("Failed to fetch outcome:", error);
+  }
+}
+
+export { serverURL, login, addRating, addInquiry, getExchangeRates, getMonthlyIncomeById, getMonthlyOutcomeById };
