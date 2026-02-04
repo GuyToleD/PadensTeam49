@@ -64,6 +64,10 @@ const getExchangeRates = async () => {
   }
 };
 
+const getTransactions = async (accountNum) => {
+  return await (await getData(`${serverURL}/ratings`)).json();
+}
+
 const getMonthlyIncomeById = async (accountId) => {
   try {
     const res = await fetch(`${serverURL}/transactions/${accountId}/income`);
@@ -102,6 +106,7 @@ export {
   addRating,
   addInquiry,
   getExchangeRates,
+  getTransactions,
   getBranches,
   getMonthlyOutcomeById,
   getMonthlyIncomeById,
