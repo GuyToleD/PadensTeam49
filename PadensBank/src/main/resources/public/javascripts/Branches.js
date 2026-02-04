@@ -1,20 +1,26 @@
 import { createNavbar } from "./navbar.js";
 import { getBranches } from "./api.js";
 
-const getIcon = (iconClass) => {
+const getIcon = (iconClass, tooltipText) => {
   const icon = document.createElement("i");
   icon.classList.add("bi", iconClass, "mx-3", "fs-3");
+  icon.setAttribute("title", tooltipText);
+
   return icon;
 };
 
-const getAccessibilityIcon = () => {
+const getAccessibilityIcon = (tooltipText) => {
   const svgElement = document.createElement("object");
   svgElement.setAttribute("data", "../assets/wheelchair.svg");
   svgElement.setAttribute("type", "image/svg+xml");
   svgElement.setAttribute("width", "25");
   svgElement.setAttribute("height", "25");
 
-  return svgElement;
+  const container = document.createElement("div");
+  container.setAttribute("title", tooltipText);
+  container.appendChild(svgElement);
+
+  return container;
 };
 
 const isBranchOpen = (opensTime, closesTime) => {
@@ -50,12 +56,10 @@ const createIdentificationDetailsSection = ({ name, address }) => {
   return entireElement;
 };
 
-const createCurrentDetailsSection = (cardElement, {
-  hasAtm,
-  hasAccessibility,
-  openTime,
-  closeTime,
-}) => {
+const createCurrentDetailsSection = (
+  cardElement,
+  { hasAtm, hasAccessibility, openTime, closeTime },
+) => {
   const entireElement = document.createElement("section");
   const container = document.createElement("div");
   const stateElement = document.createElement("p");
@@ -88,13 +92,13 @@ const createCurrentDetailsSection = (cardElement, {
   }
 
   if (hasAccessibility) {
-    container.appendChild(getAccessibilityIcon());
+    container.appendChild(getAccessibilityIcon("בעל נגישות"));
   } else {
     cardElement.classList.add("no-accessibility-branch");
   }
 
   if (hasAtm) {
-    container.appendChild(getIcon("bi-cash-coin"));
+    container.appendChild(getIcon("bi-cash-coin", "בעל כספומט"));
   } else {
     cardElement.classList.add("no-atm-branch");
   }
@@ -128,16 +132,24 @@ const loadBranchesDetails = async () => {
 
 const filterByOption = async (event) => {
   if (event.target.id === "filterOpen") {
-    const relevantBranches = Array.from(document.getElementsByClassName("closed-branch"));
-    relevantBranches.forEach(branch => branch.classList.toggle("is-closed"));
+    const relevantBranches = Array.from(
+      document.getElementsByClassName("closed-branch"),
+    );
+    relevantBranches.forEach((branch) => branch.classList.toggle("is-closed"));
   } else if (event.target.id === "filterATM") {
-    const relevantBranches = Array.from(document.getElementsByClassName("no-atm-branch"));
-    relevantBranches.forEach(branch => branch.classList.toggle("no-atm"));
+    const relevantBranches = Array.from(
+      document.getElementsByClassName("no-atm-branch"),
+    );
+    relevantBranches.forEach((branch) => branch.classList.toggle("no-atm"));
   } else {
-    const relevantBranches = Array.from(document.getElementsByClassName("no-accessibility-branch"));
-    relevantBranches.forEach(branch => branch.classList.toggle("no-accessibility"));
+    const relevantBranches = Array.from(
+      document.getElementsByClassName("no-accessibility-branch"),
+    );
+    relevantBranches.forEach((branch) =>
+      branch.classList.toggle("no-accessibility"),
+    );
   }
-}
+};
 
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("navbar").appendChild(createNavbar());
@@ -148,5 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const checkboxes = Array.from(elements);
 
-  checkboxes.forEach(checkbox => checkbox.addEventListener("click", filterByOption))
+  checkboxes.forEach((checkbox) =>
+    checkbox.addEventListener("click", filterByOption),
+  );
 });
