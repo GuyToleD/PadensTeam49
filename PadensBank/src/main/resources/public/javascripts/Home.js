@@ -21,10 +21,12 @@ const showTransactionDetails = ({ currentTarget }) => {
       : transaction.fromAccount,
   );
 
-  titleElement.appendChild(titleNode);
-  dateElement.appendChild(dateNode);
-  amountElement.appendChild(amountNode);
-  accountElement.appendChild(accountNode);
+  titleElement.empty;
+
+  titleElement.replaceChild(titleNode);
+  dateElement.replaceChild(dateNode);
+  amountElement.replaceChild(amountNode);
+  accountElement.replaceChild(accountNode);
 };
 
 const isTransactionUp = (fromAccount, accountNum) => {
@@ -43,13 +45,12 @@ const generateTransactionCard = (
   const desContainer = document.createElement("span");
   desContainer.classList.add("h5");
 
-  const card = document.createElement("article");
+  const card = document.createElement("button");
   card.classList.add(
     "my-1",
     "py-3",
     "px-3",
     "transition",
-    "button",
     isTransactionUp(fromAccount, accountNum),
   );
 
@@ -70,11 +71,13 @@ const loadAccountTransactions = async ({ accountNum }) => {
   transactions.forEach((transaction) => {
     const card = generateTransactionCard(accountNum, transaction);
 
+    card.value = tranIndex++;
+    //card.addEventListener("click", showTransactionDetails);
+
+    card.setAttribute("type", "button");
     card.setAttribute("data-toggle", "modal");
     card.setAttribute("data-target", "#transaction-modal");
-    card.value = tranIndex++;
 
-    card.addEventListener("click", showTransactionDetails);
     transactionsList.appendChild(card);
   });
 };
