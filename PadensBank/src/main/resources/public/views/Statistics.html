@@ -4,6 +4,7 @@
 <head>
     <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
     <link rel="stylesheet" type="text/css" href="../stylesheets/Navbar.css" />
+    <link rel="stylesheet"  href="../stylesheets/Statistics.css" />
      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
@@ -24,7 +25,35 @@
 
     </div>
 
-    <!--TODO: implement statistics view-->
+    <header>
+        <h1 class="text-center main-head-line"><bold>סטטיסטיקה</bold></h1>
+    </header>
+
+    <main>
+        <div class="container d-flex flex-column align-items-center">
+                <nav class="d-flex flex-row justify-content-center" id="statistics-nav-bar">
+                        <!--Add margin to elements-->
+                        <a class="nav-item nav-link statistics-nav-item " href="#">ניתוח קטגוריות</a>
+                        <a class="nav-item nav-link statistics-active-item statistics-nav-item ms-2" href="#">מעקב</a>
+                </nav>
+
+                <div class="date-calculation-div d-flex w-50 m-auto justify-content-center">
+                        <div class="container d-flex flex-column justify-content-center">
+                                <button type="button" class="rounded-pill border-0 p-1">חשב</button>
+                        </div>
+                        <div class="d-flex flex-column align-items-center m-3">
+                                <input type="date" id="end-date" name="end-date">
+                                <label for="end-date">תאריך סיום</label>
+                        </div>
+                        <div class="d-flex flex-column align-items-center m-3">
+                                <input type="date" id="start-date" name="start-date">
+                                <label for="start-date">תאריך התחלה</label>
+                        </div>
+                </div>
+        </div>
+        
+        <canvas id="transaction-graph" class="m-3"></canvas>
+    </main>
 
 
     <!-- chart.js cdn -->
