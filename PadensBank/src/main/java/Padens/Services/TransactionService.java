@@ -22,6 +22,16 @@ public class TransactionService {
     @Autowired
     private TransactionRepository transactionRepository;
 
+    public List<Transaction> getTransactions (int accountId) throws SQLException {
+        logger.info("Getting transactions for account: " + accountId);
+
+        List<Transaction> transactions = transactionRepository.getTransactions(accountId);
+
+        logger.info("Selected " + transactions.size() + " transactions");
+
+        return transactions;
+    }
+
     public List<BigDecimal> getOutcomeById(int accountId) throws SQLException {
         logger.info("Getting outcome for account: " + accountId);
         List<TransactionGraphItem> transactionGraphItems = this.transactionRepository.getOutcomeByAccountId(accountId);
