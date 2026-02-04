@@ -97,7 +97,7 @@ const getMonthlyOutcomeById = async (accountId) => {
 };
 
 const getBranches = async () => {
-  return await (await getData(`${serverURL}/branches`)).json();
+  return await getData(`${serverURL}/branches`);
 };
 
 export {
