@@ -23,6 +23,17 @@ public class TransactionController {
     @Autowired
     private TransactionService transactionService;
 
+    @GetMapping("/{accountId}")
+    public ResponseEntity<Object> getTransactions (@PathVariable int accountId) {
+        try {
+            return ResponseEntity.ok(this.transactionService.getOutcomeById(accountId));
+        } catch (Exception e) {
+            logger.error("Error getting all outcomes", e);
+
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
     @GetMapping("/{accountId}/outcome")
     public ResponseEntity<Object> getOutcomeById(@PathVariable int accountId) {
         try {
