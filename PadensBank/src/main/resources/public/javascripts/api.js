@@ -65,7 +65,7 @@ const getExchangeRates = async () => {
 };
 
 const getTransactions = async (accountId) => {
-  return await (await getData(`${serverURL}/transactions/${accountId}`)).json();
+  return await getData(`${serverURL}/transactions/${accountId}`);
 };
 
 const getMonthlyIncomeById = async (accountId) => {
