@@ -16,7 +16,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 @RestController
-@RequestMapping("transactions")
+@RequestMapping("/transactions")
 public class TransactionController {
 
     final Logger logger = LoggerFactory.getLogger(RatingController.class);

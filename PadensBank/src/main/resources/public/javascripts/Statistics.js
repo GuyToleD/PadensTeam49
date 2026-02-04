@@ -1,4 +1,5 @@
 import { createNavbar } from './navbar.js';
+import { getMonthlyIncomeById, getMonthlyOutcomeById } from './api.js';
 // import * as Utils from 'util';
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -29,8 +30,8 @@ const displayGraph = async (user) => {
 
     
     try {
-        const outcomeReq = await (await fetch(`transactions/${user.accountNum}/outcome`)).json();
-        const incomeReq = await (await fetch(`transactions/${user.accountNum}/income`)).json();
+        const outcomeReq = await getMonthlyOutcomeById(user.accountNum);
+        const incomeReq = await getMonthlyIncomeById(user.accountNum);
         generateData(outcomeReq, yValuesOutcome);
         generateData(incomeReq, yValuesIncome);
 
@@ -40,14 +41,12 @@ const displayGraph = async (user) => {
                     labels: xValues,
                     datasets: [
                     {
-                        
                         backgroundColor:"rgba(240, 161, 13, 0.83)",
                         borderColor: "rgba(240, 161, 13, 0.83)",
                         data: yValuesOutcome,
                         label: "הוצאות",
                     }, 
                     {
-                        
                         backgroundColor:"rgba(240, 13, 100, 0.83)",
                         borderColor: "rgba(240, 13, 100, 0.83)",
                         data: yValuesIncome,
