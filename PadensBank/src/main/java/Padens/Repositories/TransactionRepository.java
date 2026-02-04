@@ -18,7 +18,8 @@ public class TransactionRepository {
                 "FROM padens.transaction\n" +
                 "WHERE from_account_num = ?\n" +
                 "OR to_account_num = ?\n" +
-                "ORDER BY date;";
+                "ORDER BY date DESC\n" +
+                "LIMIT 5;";
 
         List<Transaction> transactions = new ArrayList<>();
 
