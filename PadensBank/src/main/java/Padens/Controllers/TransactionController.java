@@ -16,7 +16,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/transactions")
+@RequestMapping("transactions")
 public class TransactionController {
 
     final Logger logger = LoggerFactory.getLogger(RatingController.class);
@@ -33,6 +33,17 @@ public class TransactionController {
             return ResponseEntity.ok(this.transactionService.getOutcomeById(accountId));
         } catch (Exception e) {
             logger.error("Error getting all outcomes", e);
+
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @GetMapping("/{accountId}/income")
+    public ResponseEntity<Object> getIncomeById(@PathVariable int accountId) {
+        try {
+            return ResponseEntity.ok(this.transactionService.getIncomeById(accountId));
+        } catch (Exception e) {
+            logger.error("Error getting all incomes", e);
 
             return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }

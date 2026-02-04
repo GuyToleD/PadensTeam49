@@ -27,4 +27,9 @@ public class TransactionService {
         logger.info("Getting outcome for accoutn: " + accountId);
         return this.transactionRepository.getOutcomeByAccountId(accountId);
     }
+
+    public List<Transaction> getIncomeById(int accountId) throws SQLException {
+        logger.info("Getting income for accoutn: " + accountId);
+        return this.transactionRepository.getIncomeByAccountId(accountId);
+    }
 }
