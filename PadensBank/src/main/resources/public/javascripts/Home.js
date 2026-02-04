@@ -1,6 +1,32 @@
 import { createNavbar } from "./navbar.js";
 import { getTransactions } from "./api.js";
 
+let transactions;
+
+const showTransactionDetails = ({ currentTarget }) => {
+  const transaction = transactions[currentTarget.value];
+  const user = JSON.parse(window.localStorage.getItem("user"));
+
+  const titleElement = document.getElementById("dialog-title-tran");
+  const dateElement = document.getElementById("tran-date");
+  const amountElement = document.getElementById("tran-amount");
+  const accountElement = document.getElementById("tran-acount_num");
+
+  const titleNode = document.createTextNode(transaction.description);
+  const dateNode = document.createTextNode(transaction.date);
+  const amountNode = document.createTextNode(transaction.amount);
+  const accountNode = document.createTextNode(
+    user.accountNum == transaction.fromAccount
+      ? transaction.toAccount
+      : transaction.fromAccount,
+  );
+
+  titleElement.appendChild(titleNode);
+  dateElement.appendChild(dateNode);
+  amountElement.appendChild(amountNode);
+  accountElement.appendChild(accountNode);
+};
+
 const isTransactionUp = (fromAccount, accountNum) => {
   return fromAccount == accountNum ? "down" : "up";
 };
@@ -23,6 +49,7 @@ const generateTransactionCard = (
     "py-3",
     "px-3",
     "transition",
+    "button",
     isTransactionUp(fromAccount, accountNum),
   );
 
@@ -37,10 +64,17 @@ const generateTransactionCard = (
 const loadAccountTransactions = async ({ accountNum }) => {
   const transactionsList = document.getElementById("transaction-list");
 
-  const transactions = Array.from(await getTransactions(accountNum));
+  transactions = Array.from(await getTransactions(accountNum));
+  let tranIndex = 0;
 
   transactions.forEach((transaction) => {
     const card = generateTransactionCard(accountNum, transaction);
+
+    card.setAttribute("data-toggle", "modal");
+    card.setAttribute("data-target", "#transaction-modal");
+    card.value = tranIndex++;
+
+    card.addEventListener("click", showTransactionDetails);
     transactionsList.appendChild(card);
   });
 };
