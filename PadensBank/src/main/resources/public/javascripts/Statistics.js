@@ -24,16 +24,14 @@ const changeActiveButton = (event) => {
 
 const displayGraph = async (user) => {
     // Replace with automatic values
-    const xValues = ["January", "February", "Merch", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    const yValuesOutcome = [];
-    const yValuesIncome = [];
+    const months = ["January", "February", "Merch", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
 
     
     try {
-        const outcomeReq = await getMonthlyOutcomeById(user.accountNum);
-        const incomeReq = await getMonthlyIncomeById(user.accountNum);
-        generateData(outcomeReq, yValuesOutcome);
-        generateData(incomeReq, yValuesIncome);
+        const yValuesOutcome = await getMonthlyOutcomeById(user.accountNum);
+        const yValuesIncome = await getMonthlyIncomeById(user.accountNum);
+        const xValues = generateMonths(months);
 
         new Chart("transaction-graph", {
                 type: "line",
@@ -60,6 +58,19 @@ const displayGraph = async (user) => {
     }
 };
 
-function generateData(values, array) {
-  values.forEach(value => {array.push(value.amount);})
+const generateMonths = (months) => {
+    const xValues = [];
+    const indexArray = [];
+    let month = parseInt(new Date().getMonth() + 1);
+
+    for (let index = 0; index < months.length; index++) {
+        indexArray.push(month);
+        month = (month + 1) % 12;
+    }
+
+    for (let index = 0; index < months.length; index++) {
+        xValues.push(months[indexArray[index]]);
+    }
+
+    return xValues;
 }
