@@ -29,7 +29,7 @@ const addInquiry = async (inquiry) => {
     headers: { "content-type": "application/json" },
   });
 
-    if (!res.ok) {
+  if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText}`);
   }
 
@@ -38,7 +38,9 @@ const addInquiry = async (inquiry) => {
 
 const getExchangeRates = async () => {
   try {
-    const res = await fetch("https://api.frankfurter.app/latest?from=ILS&to=USD,EUR,GBP");
+    const res = await fetch(
+      "https://api.frankfurter.app/latest?from=ILS&to=USD,EUR,GBP",
+    );
 
     if (!res.ok) {
       throw new Error(`${res.status} ${res.statusText}`);
@@ -62,4 +64,15 @@ const getExchangeRates = async () => {
   }
 };
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates };
+const getTransactions = async (accountNum) => {
+  return await (await getData(`${serverURL}/ratings`)).json();
+};
+
+export {
+  serverURL,
+  login,
+  addRating,
+  addInquiry,
+  getExchangeRates,
+  getTransactions,
+};

@@ -1,4 +1,5 @@
 import { createNavbar } from "./navbar.js";
+import { getTransactions } from "./api.js";
 
 const isTransactionUp = (fromAccount, accountNum) => {
   return fromAccount == accountNum ? "down" : "up";
@@ -36,7 +37,7 @@ const generateTransactionCard = (
 const loadAccountTransactions = async ({ accountNum }) => {
   const transactionsList = document.getElementById("transaction-list");
 
-  const transactions = Array.from(await getTransactions());
+  const transactions = Array.from(await getTransactions(accountNum));
 
   transactions.forEach((transaction) => {
     const card = generateTransactionCard(accountNum, transaction);
