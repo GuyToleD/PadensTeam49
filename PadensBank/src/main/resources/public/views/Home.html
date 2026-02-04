@@ -68,6 +68,55 @@
       </div>
     </div>
 
+    <!-- Modal -->
+    <article
+      class="modal fade"
+      id="transaction-modal"
+      tabindex="-1"
+      aria-labelledby="#transaction-modal"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <section class="modal-header">
+            <h1
+              class="w-100 text-center modal-title fs-2 text-dark"
+              id="dialog-title-tran"
+            >
+              Modal title
+            </h1>
+          </section>
+          <section class="modal-body">
+            <div class="container text-center">
+              <div class="row">
+                <section class="col">
+                  <h3 class="text-dark fs-5">תאריך הביצוע</h3>
+                  <p class="text-dark fs-5" id="tran-date"></p>
+                </section>
+                <section class="col">
+                  <h3 class="text-dark fs-5">סכום</h3>
+                  <p class="text-dark fs-5" id="tran-amount"></p>
+                </section>
+                <section class="col">
+                  <h3 class="text-dark fs-5">מספר חשבון</h3>
+                  <p class="text-dark fs-5" id="tran-acount_num"></p>
+                </section>
+              </div>
+            </div>
+          </section>
+          <section class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-danger"
+              data-bs-dismiss="modal"
+            >
+              סגור
+            </button>
+          </section>
+        </div>
+      </div>
+    </article>
+
     <script type="module" src="../javascripts/Home.js"></script>
   </body>
 </html>

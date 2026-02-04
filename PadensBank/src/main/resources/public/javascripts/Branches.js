@@ -21,6 +21,7 @@ const getAccessibilityIcon = (tooltipText) => {
 
   const container = document.createElement("div");
   container.setAttribute("title", tooltipText);
+  container.classList.add("p-1");
   container.appendChild(svgElement);
 
   return container;
