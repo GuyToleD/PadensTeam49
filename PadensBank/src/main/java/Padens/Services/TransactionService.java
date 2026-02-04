@@ -37,16 +37,20 @@ public class TransactionService {
     }
 
     private List<BigDecimal> fillInformation(List<TransactionGraphItem> transactionGraphItems) {
-        int month = new Date().getMonth() + 2;
+        final int NUMBER_OF_MONTHS = 12;
+        // Get the month 11 months ago
+        int month = new Date().getMonth() + 2 % (NUMBER_OF_MONTHS - 1);
         int[] indexArray = new int[transactionGraphItems.size()];
         List<BigDecimal> sums = new ArrayList<>();
 
+        // Initiate index array of months indexes - using acyclic formula
         for (int index = 0; index < transactionGraphItems.size(); index++) {
             indexArray[index] = month;
-            month = (month) % 12 + 1;
+            month = (month) % NUMBER_OF_MONTHS + 1;
         }
 
-        for (int index = 0; index < 12; index++) {
+        // Set array of the required numbers - if empty set to 0
+        for (int index = 0; index < NUMBER_OF_MONTHS; index++) {
             if (index < transactionGraphItems.size()) {
                 if (indexArray[index] != transactionGraphItems.get(index).getMonth()) {
                     sums.add(new BigDecimal(0));
