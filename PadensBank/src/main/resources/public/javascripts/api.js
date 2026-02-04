@@ -66,6 +66,38 @@ const getExchangeRates = async () => {
 
 const getTransactions = async (accountNum) => {
   return await (await getData(`${serverURL}/ratings`)).json();
+}
+
+const getMonthlyIncomeById = async (accountId) => {
+  try {
+    const res = await fetch(`${serverURL}/transactions/${accountId}/income`);
+
+      if (!res.ok) {
+      throw new Error(`${res.status} ${res.statusText}`);
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error("Failed to fetch outcome:", error);
+  }
+}
+
+const getMonthlyOutcomeById = async (accountId) => {
+  try {
+    const res = await fetch(`${serverURL}/transactions/${accountId}/outcome`);
+
+      if (!res.ok) {
+      throw new Error(`${res.status} ${res.statusText}`);
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error("Failed to fetch outcome:", error);
+  }
+}
+
+const getBranches = async () => {
+  return await getData(`${serverURL}/branches`);
 };
 
 export {
@@ -75,4 +107,7 @@ export {
   addInquiry,
   getExchangeRates,
   getTransactions,
+  getBranches,
+  getMonthlyOutcomeById,
+  getMonthlyIncomeById,
 };

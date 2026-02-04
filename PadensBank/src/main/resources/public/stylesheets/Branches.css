@@ -1,0 +1,31 @@
+.color-navy {
+  color: #2f4870;
+}
+
+.branch-card {
+  width: 100%;
+  min-width: 300px;
+  height: 100px;
+  margin: 30px;
+  display: flex;
+  border-width: 0 0 1px 0;
+  border-style: solid;
+  border-color: #a1abbd;
+  justify-content: space-between;
+}
+
+.text-branch-size {
+  font-size: 180%;
+}
+
+.color-lightblue {
+  color: #a1abbd;
+}
+
+.card-section {
+  display: inline;
+}
+
+.hide-item {
+  display: none;
+}
