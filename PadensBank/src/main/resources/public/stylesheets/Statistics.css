@@ -1,4 +1,23 @@
-.mainHeadLine {
+.main-head-line {
     color: #2f4870;
     font-weight: bold;
+}
+
+a.statistics-nav-item {
+    color: #2f4870;
+}
+
+a.statistics-active-item {
+    font-weight: bold;
+    border-bottom: 3px solid #2f4870;
+}
+
+.c {
+    margin: 30px;
+    
+}
+
+.p {
+    width: 100%;
+    height: 50%;
 }

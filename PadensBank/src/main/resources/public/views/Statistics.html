@@ -26,11 +26,33 @@
     </div>
 
     <header>
-        <h1 class="text-center mainHeadLine"><bold>סטטיסטיקה</bold></h1>
+        <h1 class="text-center main-head-line"><bold>סטטיסטיקה</bold></h1>
     </header>
 
     <main>
-        <!--TODO: implement statistics view-->
+        <div class="container d-flex flex-column align-items-center">
+                <nav class="d-flex flex-row justify-content-center" id="statistics-nav-bar">
+                        <!--Add margin to elements-->
+                        <a class="nav-item nav-link statistics-nav-item " href="#">ניתוח קטגוריות</a>
+                        <a class="nav-item nav-link statistics-active-item statistics-nav-item ms-2" href="#">מעקב</a>
+                </nav>
+
+                <div class="date-calculation-div d-flex w-75 m-auto justify-content-center">
+                        <div class="container h-50 d-flex flex-column justify-content-center">
+                                <button type="button" class="rounded-pill m-1 px-1">חשב</button>
+                        </div>
+                        <div class="d-flex flex-column align-items-center m-3">
+                                <input type="date" id="end-date" name="end-date">
+                                <label for="end-date">תאריך סיום</label>
+                        </div>
+                        <div class="d-flex flex-column align-items-center m-3">
+                                <input type="date" id="start-date" name="start-date">
+                                <label for="start-date">תאריך התחלה</label>
+                        </div>
+                </div>
+        </div>
+        
+        
         
         
         <canvas id="transaction-graph"></canvas>
