@@ -26,7 +26,7 @@ public class TransactionController {
     @GetMapping("/{accountId}")
     public ResponseEntity<Object> getTransactions (@PathVariable int accountId) {
         try {
-            return ResponseEntity.ok(this.transactionService.getOutcomeById(accountId));
+            return ResponseEntity.ok(this.transactionService.getTransactions(accountId));
         } catch (Exception e) {
             logger.error("Error getting all outcomes", e);
 
