@@ -19,22 +19,18 @@ import java.util.List;
 public class TransactionService {
 
     final Logger logger = LoggerFactory.getLogger(RatingController.class);
+    @Autowired
     private TransactionRepository transactionRepository;
 
-    @Autowired
-    public TransactionService(TransactionRepository transactionRepository) {
-        this.transactionRepository = transactionRepository;
-    }
-
     public List<BigDecimal> getOutcomeById(int accountId) throws SQLException {
-        logger.info("Getting outcome for accoutn: " + accountId);
+        logger.info("Getting outcome for account: " + accountId);
         List<TransactionGraphItem> transactionGraphItems = this.transactionRepository.getOutcomeByAccountId(accountId);
 
         return this.fillInformation(transactionGraphItems);
     }
 
     public List<BigDecimal> getIncomeById(int accountId) throws SQLException {
-        logger.info("Getting income for accoutn: " + accountId);
+        logger.info("Getting income for account: " + accountId);
         List<TransactionGraphItem> transactionGraphItems = this.transactionRepository.getIncomeByAccountId(accountId);
 
         return this.fillInformation(transactionGraphItems);

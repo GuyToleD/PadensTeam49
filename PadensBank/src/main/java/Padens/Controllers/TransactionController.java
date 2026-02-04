@@ -20,12 +20,8 @@ import java.util.List;
 public class TransactionController {
 
     final Logger logger = LoggerFactory.getLogger(RatingController.class);
-    private TransactionService transactionService;
-
     @Autowired
-    public TransactionController(TransactionService transactionService) {
-        this.transactionService = transactionService;
-    }
+    private TransactionService transactionService;
 
     @GetMapping("/{accountId}/outcome")
     public ResponseEntity<Object> getOutcomeById(@PathVariable int accountId) {
