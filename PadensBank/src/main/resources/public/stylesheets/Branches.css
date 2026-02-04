@@ -31,3 +31,40 @@
 .is-closed {
   display: none;
 }
+
+.item-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.item-tooltip .tooltip {
+  visibility: hidden;
+  width: 120px;
+  background-color: #040505;
+  font-size: 13px;
+  color: #fff;
+  font-family: IranYekanWeb;
+  text-align: center;
+  border-radius: 3px;
+  padding: 4px 0;
+  position: absolute;
+  z-index: 1;
+  top: 105%;
+  left: 50%;
+  margin-left: -60px;
+}
+
+.item-tooltip .tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent #040505 transparent;
+}
+
+.item-tooltip:hover .tooltip {
+  visibility: visible;
+}

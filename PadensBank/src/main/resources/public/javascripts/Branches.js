@@ -6,7 +6,17 @@ const getIcon = (iconClass, tooltipText) => {
   icon.classList.add("bi", iconClass, "mx-3", "fs-3");
   icon.setAttribute("title", tooltipText);
 
-  return icon;
+  const tooltipNode = document.createTextNode(tooltipText);
+  const tooltip = document.createElement("div");
+  tooltip.classList.add("tooltip");
+  tooltip.appendChild(tooltipNode);
+
+  const container = document.createElement("div");
+  container.classList.add("tooltip-item");
+  container.appendChild(icon);
+  container.appendChild(tooltip);
+
+  return container;
 };
 
 const getAccessibilityIcon = (tooltipText) => {
@@ -17,6 +27,9 @@ const getAccessibilityIcon = (tooltipText) => {
   svgElement.setAttribute("height", "25");
 
   const container = document.createElement("div");
+  container.classList.add("muted");
+  container.setAttribute("data-bs-toggle", "tooltip");
+  container.setAttribute("data-bs-title", "hh");
   container.setAttribute("title", tooltipText);
   container.appendChild(svgElement);
 
