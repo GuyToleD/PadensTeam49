@@ -4,7 +4,7 @@ import { getBranches } from "./api.js";
 const getIcon = (iconClass, tooltipText) => {
   const icon = document.createElement("i");
   icon.classList.add("bi", iconClass, "mx-3", "fs-3");
-  icon.setAttribute("title", tooltipText);
+  icon.setAttribute("title", "סניף בעל כספומט");
 
   return icon;
 };
@@ -19,9 +19,9 @@ const getAccessibilityIcon = (tooltipText) => {
   svgElement.setAttribute("width", "25");
   svgElement.setAttribute("height", "25");
 
-  const container = document.createElement("div");
-  container.setAttribute("title", tooltipText);
-  container.classList.add("p-1");
+  const container = document.createElement("a");
+  container.classList.add("p-1", "d-inline-block");
+  container.setAttribute("title", "סניף בעל נגישות");
   container.appendChild(svgElement);
 
   return container;
@@ -177,5 +177,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   checkboxes.forEach((checkbox) =>
     checkbox.addEventListener("click", filterByOption),
+  );
+
+  const tooltipTriggerList = document.querySelectorAll(
+    '[data-bs-toggle="tooltip"]',
+  );
+  const tooltipList = [...tooltipTriggerList].map(
+    (tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl),
   );
 });
