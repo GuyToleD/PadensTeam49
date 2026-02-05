@@ -2,7 +2,6 @@ import { createNavbar } from "./navbar.js";
 import { getTransactions } from "./api.js";
 
 let transactions;
-let modalElement;
 let modal;
 
 const showTransactionDetails = ({ currentTarget }) => {
@@ -87,7 +86,7 @@ const loadAccountCurrency = async ({ balance }) => {
 };
 
 const loadModal = () => {
-  modalElement = document.getElementById("transaction-modal");
+  let modalElement = document.getElementById("transaction-modal");
   modal = new bootstrap.Modal(modalElement);
 };
 

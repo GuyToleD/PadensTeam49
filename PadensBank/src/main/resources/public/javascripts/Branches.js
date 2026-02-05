@@ -28,10 +28,21 @@ const getAccessibilityIcon = (tooltipText) => {
 };
 
 const isBranchOpen = (opensTime, closesTime) => {
-  const currentTime = new Date();
-  const currentTimeStamp =
-    currentTime.getHours() + ":" + currentTime.getMinutes();
-  return currentTimeStamp >= opensTime && currentTimeStamp <= closesTime;
+  const MINUTES_IN_HOUR = 60;
+
+  const [openHour, openMinutes] = opensTime.split(":").map(Number);
+  const [closeHour, closeMinutes] = closesTime.split(":").map(Number);
+
+  const now = new Date();
+  const nowMinutes = now.getHours() * MINUTES_IN_HOUR + now.getMinutes();
+
+  const openMinutesFromMidnight = openHour * MINUTES_IN_HOUR + openMinutes;
+  const closeMinutesFromMidnight = closeHour * MINUTES_IN_HOUR + closeMinutes;
+
+  return (
+    nowMinutes >= openMinutesFromMidnight &&
+    nowMinutes < closeMinutesFromMidnight
+  );
 };
 
 const createIdentificationDetailsSection = ({ name, address }) => {
