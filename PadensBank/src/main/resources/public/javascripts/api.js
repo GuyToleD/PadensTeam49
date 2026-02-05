@@ -69,22 +69,39 @@ const getTransactions = async (accountId) => {
 };
 
 const getMonthlyIncomeById = async (accountId) => {
-  try {
-    const res = await fetch(`${serverURL}/transactions/${accountId}/income`);
-
-    if (!res.ok) {
-      throw new Error(`${res.status} ${res.statusText}`);
-    }
-
-    return res.json();
-  } catch (error) {
-    console.error("Failed to fetch outcome:", error);
-  }
+  return await getDate(`${serverURL}/transactions/${accountId}/income`);
 };
 
 const getMonthlyOutcomeById = async (accountId) => {
+  return await getDate(`${serverURL}/transactions/${accountId}/outcome`);
+};
+
+const getBranches = async () => {
+  return await getData(`${serverURL}/branches`);
+};
+
+const getCategories = async () => {
+  return await getData(`${serverURL}/categories`);
+}
+
+const postTransaction = async (fromAccountNum, amount, description, category, destAccountNum) => {
   try {
-    const res = await fetch(`${serverURL}/transactions/${accountId}/outcome`);
+    const res = await fetch(`${serverURL}/transactions/${fromAccountNum}`, 
+      {
+        method: 'POST',
+        body: JSON.stringify
+        ({
+          amount: amount,
+          date: new Date(),
+          description: description,
+          category: category,
+          toAccountNum: destAccountNum
+        }),
+        headers: {
+          "Content-type": "application/json",
+        },
+      }
+    );
 
     if (!res.ok) {
       throw new Error(`${res.status} ${res.statusText}`);
@@ -94,11 +111,7 @@ const getMonthlyOutcomeById = async (accountId) => {
   } catch (error) {
     console.error("Failed to fetch outcome:", error);
   }
-};
-
-const getBranches = async () => {
-  return await (await getData(`${serverURL}/branches`)).json();
-};
+}
 
 export {
   serverURL,
@@ -110,4 +123,6 @@ export {
   getBranches,
   getMonthlyOutcomeById,
   getMonthlyIncomeById,
+  getCategories,
+  postTransaction,
 };

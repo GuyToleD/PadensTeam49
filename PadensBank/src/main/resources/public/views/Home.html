@@ -64,10 +64,60 @@
               >תנועות אחרונות בחשבון</span
             >
           </div>
+          <div class="d-flex justify-content-end">
+            <button class="btn rounded-circle btn-primary text-white fs-1" id="show-form" data-toggle="modal" data-target="#newTransactionModal" type="button">
+              +
+            </button>
+          </div>
         </main>
       </div>
     </div>
 
+    <!--modal-->
+    <div class="modal fade"
+      id="newTransactionModal"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="transactionModalLabel"
+      aria-hidden="true">
+      <section class="modal-dialog" role="document">
+        <article class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title w-100 text-center" id="exampleModalLabel">
+              העברה בנקאית חדשה
+            </h5>
+          </div>
+          <div class="modal-body">
+            <form id="new-transaction-form">
+              <div class="d-flex">
+                <div class="d-flex flex-column">
+                  <label for="account-number">מספר חשבון</label>
+                  <input type="number" id="account-number" name="account-number">
+                </div>
+                <div class="d-flex flex-column">
+                  <label for="amount">סכום</label>
+                  <input type="text" id="amount" name="amount">
+                </div>
+                <div class="d-flex flex-column">
+                  <label for="categories">קטגוריה</label>
+                  <select name="categories" id="categories"></select>
+                </div>
+              </div>
+              <div class="d-flex flex-column">
+                <label for="description">פירוט</label>
+                <input type="text" id="description" name="description">
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">בטל</button>
+            <button class="btn btn-primary" type="button" id="submit-button" name="submit">אשר</button>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    
     <script type="module" src="../javascripts/Home.js"></script>
   </body>
 </html>

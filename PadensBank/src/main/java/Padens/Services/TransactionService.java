@@ -46,6 +46,15 @@ public class TransactionService {
         return this.fillInformation(transactionGraphItems);
     }
 
+    public void postTransaction(int account, Transaction transaction) throws SQLException {
+        this.transactionRepository.postTransaction(account, transaction);
+        logger.info("Posting transaction to db");
+        this.transactionRepository.addAmountById(account, transaction.amount());
+        logger.info("Added amount to destination account");
+        this.transactionRepository.subAmountById(account, transaction.amount());
+        logger.info("Reduced amount to destination account");
+    }
+
     private List<BigDecimal> fillInformation(List<TransactionGraphItem> transactionGraphItems) {
         final int NUMBER_OF_MONTHS = 12;
         // Get the month 11 months ago
