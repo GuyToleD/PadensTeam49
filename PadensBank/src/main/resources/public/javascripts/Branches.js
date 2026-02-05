@@ -4,30 +4,45 @@ import { getBranches } from "./api.js";
 const getIcon = (iconClass, tooltipText) => {
   const icon = document.createElement("i");
   icon.classList.add("bi", iconClass, "mx-3", "fs-3");
-  icon.setAttribute("title", tooltipText);
+  icon.setAttribute("title", "סניף בעל כספומט");
 
   return icon;
 };
 
 const getAccessibilityIcon = (tooltipText) => {
   const svgElement = document.createElement("object");
-  svgElement.setAttribute("data", "../assets/wheelchair.svg");
+  svgElement.setAttribute(
+    "data",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0c/Wheelchair_symbol.svg",
+  );
   svgElement.setAttribute("type", "image/svg+xml");
   svgElement.setAttribute("width", "25");
   svgElement.setAttribute("height", "25");
 
-  const container = document.createElement("div");
-  container.setAttribute("title", tooltipText);
+  const container = document.createElement("a");
+  container.classList.add("p-1", "d-inline-block");
+  container.setAttribute("title", "סניף בעל נגישות");
   container.appendChild(svgElement);
 
   return container;
 };
 
 const isBranchOpen = (opensTime, closesTime) => {
-  const currentTime = new Date();
-  const currentTimeStamp =
-    currentTime.getHours() + ":" + currentTime.getMinutes();
-  return currentTimeStamp >= opensTime && currentTimeStamp <= closesTime;
+  const MINUTES_IN_HOUR = 60;
+
+  const [openHour, openMinutes] = opensTime.split(":").map(Number);
+  const [closeHour, closeMinutes] = closesTime.split(":").map(Number);
+
+  const now = new Date();
+  const nowMinutes = now.getHours() * MINUTES_IN_HOUR + now.getMinutes();
+
+  const openMinutesFromMidnight = openHour * MINUTES_IN_HOUR + openMinutes;
+  const closeMinutesFromMidnight = closeHour * MINUTES_IN_HOUR + closeMinutes;
+
+  return (
+    nowMinutes >= openMinutesFromMidnight &&
+    nowMinutes < closeMinutesFromMidnight
+  );
 };
 
 const createIdentificationDetailsSection = ({ name, address }) => {
@@ -162,5 +177,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   checkboxes.forEach((checkbox) =>
     checkbox.addEventListener("click", filterByOption),
+  );
+
+  const tooltipTriggerList = document.querySelectorAll(
+    '[data-bs-toggle="tooltip"]',
+  );
+  const tooltipList = [...tooltipTriggerList].map(
+    (tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl),
   );
 });
