@@ -1,6 +1,29 @@
 import { createNavbar } from "./navbar.js";
 import { getTransactions } from "./api.js";
 
+let transactions;
+let modal;
+
+const showTransactionDetails = ({ currentTarget }) => {
+  const transaction = transactions[currentTarget.value];
+  const user = JSON.parse(window.localStorage.getItem("user"));
+
+  const titleElement = document.getElementById("dialog-title-tran");
+  const dateElement = document.getElementById("tran-date");
+  const amountElement = document.getElementById("tran-amount");
+  const accountElement = document.getElementById("tran-acount_num");
+
+  titleElement.textContent = transaction.description;
+  dateElement.textContent = transaction.date;
+  amountElement.textContent = transaction.amount;
+  accountElement.textContent =
+    user.accountNum == transaction.fromAccount
+      ? transaction.toAccount
+      : transaction.fromAccount;
+
+  modal.show();
+};
+
 const isTransactionUp = (fromAccount, accountNum) => {
   return fromAccount == accountNum ? "down" : "up";
 };
@@ -37,10 +60,19 @@ const generateTransactionCard = (
 const loadAccountTransactions = async ({ accountNum }) => {
   const transactionsList = document.getElementById("transaction-list");
 
-  const transactions = Array.from(await getTransactions(accountNum));
+  transactions = Array.from(await getTransactions(accountNum));
+  let tranIndex = 0;
 
   transactions.forEach((transaction) => {
     const card = generateTransactionCard(accountNum, transaction);
+
+    card.value = tranIndex++;
+    card.addEventListener("click", showTransactionDetails);
+
+    card.setAttribute("type", "button");
+    card.setAttribute("data-toggle", "modal");
+    card.setAttribute("data-target", "#transaction-modal");
+
     transactionsList.appendChild(card);
   });
 };
@@ -53,9 +85,15 @@ const loadAccountCurrency = async ({ balance }) => {
   currencyElement.appendChild(amountNode);
 };
 
+const loadModal = () => {
+  let modalElement = document.getElementById("transaction-modal");
+  modal = new bootstrap.Modal(modalElement);
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("navbar").appendChild(createNavbar());
   const user = JSON.parse(window.localStorage.getItem("user"));
   loadAccountCurrency(user);
   loadAccountTransactions(user);
+  loadModal();
 });

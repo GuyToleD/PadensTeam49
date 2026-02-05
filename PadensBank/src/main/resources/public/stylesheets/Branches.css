@@ -31,3 +31,7 @@
 .is-closed {
   display: none;
 }
+
+object {
+  pointer-events: none;
+}
