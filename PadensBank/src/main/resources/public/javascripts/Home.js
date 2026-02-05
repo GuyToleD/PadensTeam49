@@ -2,6 +2,8 @@ import { createNavbar } from "./navbar.js";
 import { getTransactions } from "./api.js";
 
 let transactions;
+let modalElement;
+let modal;
 
 const showTransactionDetails = ({ currentTarget }) => {
   const transaction = transactions[currentTarget.value];
@@ -12,21 +14,15 @@ const showTransactionDetails = ({ currentTarget }) => {
   const amountElement = document.getElementById("tran-amount");
   const accountElement = document.getElementById("tran-acount_num");
 
-  const titleNode = document.createTextNode(transaction.description);
-  const dateNode = document.createTextNode(transaction.date);
-  const amountNode = document.createTextNode(transaction.amount);
-  const accountNode = document.createTextNode(
+  titleElement.textContent = transaction.description;
+  dateElement.textContent = transaction.date;
+  amountElement.textContent = transaction.amount;
+  accountElement.textContent =
     user.accountNum == transaction.fromAccount
       ? transaction.toAccount
-      : transaction.fromAccount,
-  );
+      : transaction.fromAccount;
 
-  titleElement.empty;
-
-  titleElement.replaceChild(titleNode);
-  dateElement.replaceChild(dateNode);
-  amountElement.replaceChild(amountNode);
-  accountElement.replaceChild(accountNode);
+  modal.show();
 };
 
 const isTransactionUp = (fromAccount, accountNum) => {
@@ -45,7 +41,7 @@ const generateTransactionCard = (
   const desContainer = document.createElement("span");
   desContainer.classList.add("h5");
 
-  const card = document.createElement("button");
+  const card = document.createElement("article");
   card.classList.add(
     "my-1",
     "py-3",
@@ -72,7 +68,7 @@ const loadAccountTransactions = async ({ accountNum }) => {
     const card = generateTransactionCard(accountNum, transaction);
 
     card.value = tranIndex++;
-    //card.addEventListener("click", showTransactionDetails);
+    card.addEventListener("click", showTransactionDetails);
 
     card.setAttribute("type", "button");
     card.setAttribute("data-toggle", "modal");
@@ -90,9 +86,15 @@ const loadAccountCurrency = async ({ balance }) => {
   currencyElement.appendChild(amountNode);
 };
 
+const loadModal = () => {
+  modalElement = document.getElementById("transaction-modal");
+  modal = new bootstrap.Modal(modalElement);
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("navbar").appendChild(createNavbar());
   const user = JSON.parse(window.localStorage.getItem("user"));
   loadAccountCurrency(user);
   loadAccountTransactions(user);
+  loadModal();
 });
